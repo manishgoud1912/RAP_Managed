@@ -4,6 +4,10 @@
 @Metadata.ignorePropagatedAnnotations: true
 define view entity ZI_Travel_MAN_M
   as select from ztravel_man_m
+  association [0..1] to /DMO/I_Agency            as _Agency   on $projection.AgencyId = _Agency.AgencyID
+  association [0..1] to /DMO/I_Customer          as _customer on $projection.CustomerId = _customer.CustomerID
+  association [1..1] to I_Currency               as _currency on $projection.CurrencyCode = _currency.Currency
+  association [0..1] to /DMO/I_Overall_Status_VH as _status   on $projection.Status = _status.OverallStatus
 {
   key travel_id     as TravelId,
       agency_id     as AgencyId,
@@ -20,5 +24,15 @@ define view entity ZI_Travel_MAN_M
       createdby     as Createdby,
       createdat     as Createdat,
       lastchangedby as Lastchangedby,
-      lastchangedat as Lastchangedat
+      lastchangedat as Lastchangedat,
+      _Agency,
+      _customer,
+      _currency,
+      _status
 }
+/*
+Notes : 
+
+
+
+*/
