@@ -26,11 +26,11 @@ CLASS zm_insertdata IMPLEMENTATION.
     COMMIT WORK.
 
     INSERT zbooking_man_m FROM (  SELECT *
-    FROM /dmo/booking ).
+    FROM /dmo/booking_m ).
     COMMIT WORK.
 
     INSERT zbooksuppl_man_m FROM (
-    SELECT * FROM /dmo/book_suppl ).
+    SELECT * FROM /dmo/booksuppl_m ).
 
     COMMIT WORK.
 
