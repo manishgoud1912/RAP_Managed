@@ -7,20 +7,32 @@
     title: {
         type: #STANDARD,
         label: 'Travel',
-        value: 'AgencyId'
+        value: 'TravelId'
     }
 }
 
 annotate view ZC_TRAVEL_MAN_M with
 {
-@UI.facet: [{
-    id: 'Travell',
-    purpose: #STANDARD,
-    parentId: '',
-    position: 10 ,
-    label: 'Travel Info',
-    type: #IDENTIFICATION_REFERENCE 
-}]
+  @UI.facet: [{
+      id: 'Travell',
+      purpose: #STANDARD,
+      parentId: '',
+      position: 10 ,
+      label: 'Travel Info',
+      type: #IDENTIFICATION_REFERENCE
+  },
+//  Booking Data declaration
+  {
+      id: 'Booking',
+      purpose: #STANDARD,
+      parentId: '',
+      position: 20 ,
+      label: 'Booking Info',
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_booking'
+  }
+  ]
+
 
 
   @UI :{   lineItem: [{ position :10 }],
@@ -58,7 +70,7 @@ annotate view ZC_TRAVEL_MAN_M with
   @UI : { lineItem: [{ position :50 }], identification: [{ position : 50 }] }
   EndDate;
   //BookingFee;
-  @UI : { lineItem: [{ position :60 }] , identification: [{ position : 60 }] } 
+  @UI : { lineItem: [{ position :60 }] , identification: [{ position : 60 }] }
   TotalPrice;
   @Consumption.valueHelpDefinition: [{ entity: {
                                          name: 'I_CURRENCY',
@@ -68,7 +80,8 @@ annotate view ZC_TRAVEL_MAN_M with
   //Description;
   @UI: { lineItem: [{ position :70 }],
        selectionField: [{ position:70  }],
-       identification: [{ position : 70 }]
+       identification: [{ position : 70 }],
+       textArrangement: #TEXT_ONLY
     }
   @Search.defaultSearchElement: true
   @Consumption.valueHelpDefinition: [{ entity: {
